@@ -1370,6 +1370,7 @@ static ZEBRA_RES search_terms_chrmap(ZebraHandle zh,
    \param zapt Attributes Plust Term (RPN leaf)
    \param termz term as used in query but converted to UTF-8
    \param attributeSet default attribute set
+   \param hits_limit default hit limit, overridable by term attributes
    \param stream memory for result
    \param index_type register type ("w", "p",..)
    \param complete_flag whether it's phrases or not
