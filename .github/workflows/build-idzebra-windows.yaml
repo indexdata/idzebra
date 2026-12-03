@@ -32,14 +32,14 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           path: idzebra
           fetch-depth: 1
           submodules: recursive
 
       - name: Checkout YAZ
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: IndexData/yaz
           ref: master
@@ -97,7 +97,7 @@ jobs:
           "VCPKG_BINARY_SOURCES=clear;files,$cache,readwrite" >> $env:GITHUB_ENV
 
       - name: Cache dependency builds
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/vcpkg-cache
           key: >-
