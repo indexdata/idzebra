@@ -32,14 +32,14 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           path: idzebra
           fetch-depth: 1
           submodules: recursive
 
       - name: Checkout YAZ
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: IndexData/yaz
           ref: master
