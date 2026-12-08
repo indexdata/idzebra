@@ -19,7 +19,7 @@ USE_MANIFEST = 0
 
 # TCL is optional - ONLY needed for source straight from Git
 TCL=tclsh
-#TCL="C:\Tcl\bin\tclsh85.exe"
+#TCL=C:\Tcl\bin\tclsh85.exe
 HAVE_TCL=1
 
 # iconv is optional
@@ -121,8 +121,8 @@ dist: version.nsi
 nsis: version.nsi
 	$(NSIS) /DVSARCH=$(BARCH) zebra.nsi
 
-version.nsi: $(ROOTDIR)/IDMETA
-	$(TCL) $(M4DIR)/mk_version.tcl $(ROOTDIR)/IDMETA version.nsi
+version.nsi: $(ROOTDIR)\IDMETA
+	"$(TCL)" $(M4DIR)\mk_version.tcl $(ROOTDIR)\IDMETA version.nsi
 
 # Targets - what to make
 
@@ -362,13 +362,12 @@ LINK_PROGRAM= $(LINK) \
 		$(YAZLIB) \
 		$(LINK_LIBS)
 
-
 # Generated sources
 generate: $(INCLDIR)\idzebra\version.h
 
 $(INCLDIR)\idzebra\version.h: $(ROOTDIR)/IDMETA
 	@cd $(M4DIR)
-	$(TCL) mk_version.tcl $(ROOTDIR)/IDMETA $(INCLDIR)\idzebra\version.h
+	"$(TCL)" mk_version.tcl $(ROOTDIR)/IDMETA $(INCLDIR)\idzebra\version.h
 
 # Source and object modules
 # Note: Ordinary source files are not specified here at
@@ -384,8 +383,8 @@ TSTFLOCK_OBJS= \
 	$(OBJDIR)\tstflock.obj
 
 ZEBRALIB_OBJS= \
-        $(MOD_ALVIS_OBJS) \
-        $(MOD_DOM_OBJS) \
+    $(MOD_ALVIS_OBJS) \
+    $(MOD_DOM_OBJS) \
 	$(OBJDIR)\atoi_zn.obj \
 	$(OBJDIR)\attribute.obj \
 	$(OBJDIR)\attrfind.obj \
