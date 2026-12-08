@@ -82,7 +82,7 @@ COMPILE_TEST = $(CPP) $(COPT) /Fo"$(@R).obj" $<
 LINK_TEST = $(LINK) $(LNKOPT) $(CLIENT_LINK_OPTIONS) "$(TEST_LIB)" $(YAZLIB) $(LINK_LIBS) "$(@R).obj" /out:$@
 
 check: all testprog
-	$(TCL) $(WINDIR)\run-tests.tcl "$(ROOTDIR)" "$(BINDIR)" "$(TESTBINDIR)" $(TEST_PROGRAMS)
+	"$(TCL)" $(WINDIR)\run-tests.tcl "$(ROOTDIR)" "$(BINDIR)" "$(TESTBINDIR)" $(TEST_PROGRAMS)
 
 test: check
 
