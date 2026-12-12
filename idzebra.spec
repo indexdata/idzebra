@@ -11,7 +11,7 @@ Group: Applications/Databases
 Vendor: Index Data ApS <info@indexdata.dk>
 Source: idzebra-%{version}.tar.gz
 BuildRoot: %{_tmppath}/idzebra-%{version}-root
-Packager: Adam Dickmeiss <adam@indexdata.dk>
+Packager: Adam Dickmeiss <adam@indexdata.com>
 Summary: High-performance, structured text indexing and retrieval engine.
 URL: https://www.indexdata.com/zebra
 BuildRequires: libyaz5-devel >= 5.29.0
