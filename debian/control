@@ -1,6 +1,6 @@
 Source: idzebra
 Priority: optional
-Maintainer: Adam Dickmeiss <adam@indexdata.dk>
+Maintainer: Adam Dickmeiss <adam@indexdata.com>
 Standards-Version: 3.6.0
 Build-Depends: debhelper-compat (= 13),
  libyaz5-dev (>= 5.29.0),
