@@ -67,10 +67,7 @@ jobs:
           "TCLSH=$($tcl.Name)" >> $env:GITHUB_ENV
 
       - name: Set up MSVC x64
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x64
-          # Discover the latest installation: vsversion caps minor versions at 9.
+        run: ./idzebra/.github/scripts/setup-msvc.ps1 -Architecture x64 -VisualStudioMajor ${{ matrix.vs-major }}
 
       - name: Verify MSVC version and architecture
         env:
