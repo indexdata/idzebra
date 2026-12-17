@@ -6,8 +6,8 @@
 	delaycompress
 	notifempty
 	postrotate
-		if [ -d /run/systemd/system ]; then
-			/usr/bin/systemctl try-reload-or-restart zebrasrv > /dev/null
+		if [ -d /run/systemd/system ] && systemctl is-active --quiet zebrasrv; then
+			systemctl kill -s HUP zebrasrv
 		fi
 	endscript
 }
