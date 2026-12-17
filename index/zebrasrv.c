@@ -34,6 +34,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #endif
 
 #include <errno.h>
+#ifndef _WIN32
+#include <signal.h>
+#include <pwd.h>
+#endif
 #include <yaz/log.h>
 #include <yaz/ill.h>
 #include <yaz/yaz-util.h>
@@ -784,6 +788,38 @@ int bend_esrequest(void *handle, bend_esrequest_rr *rr)
     return 0;
 }
 
+#ifndef _WIN32
+static void log_reopen_handler(int num)
+{
+    /* only sets a flag: the log is re-opened when next written to */
+    yaz_log_reopen();
+}
+
+/* SIGHUP re-opens the log file (logrotate). Called before statserv
+   changes to the -u user, so the log file can be given to that user,
+   which must be able to re-open it. Like YAZ_DAEMON_LOG_REOPEN. */
+static void setup_log_reopen(struct statserv_options_block *sob)
+{
+    struct sigaction sa;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_handler = log_reopen_handler;
+    /* restart interrupted calls, such as fcntl F_SETLKW in util/flock.c */
+    sa.sa_flags = SA_RESTART;
+    sigaction(SIGHUP, &sa, 0);
+
+    if (*sob->setuid)
+    {
+        FILE *f = yaz_log_file();
+        if (f && f != stderr)
+        {
+            struct passwd *pw = getpwnam(sob->setuid);
+            if (pw && fchown(fileno(f), pw->pw_uid, -1))
+                yaz_log(YLOG_WARN|YLOG_ERRNO, "fchown logfile");
+        }
+    }
+}
+#endif
+
 static void bend_start(struct statserv_options_block *sob)
 {
     Res default_res = res_open(0, 0);
@@ -802,6 +838,7 @@ static void bend_start(struct statserv_options_block *sob)
 #ifdef _WIN32
 
 #else
+    setup_log_reopen(sob);
     if (!sob->inetd && !sob->background)
     {
         char pidfname[4096];

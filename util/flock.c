@@ -226,7 +226,9 @@ static int unixLock(int fd, int type, int cmd)
     area.l_len = area.l_start = 0L;
 
     yaz_log(log_level, "fcntl begin type=%d fd=%d", type, fd);
-    int r = fcntl(fd, cmd, &area);
+    int r;
+    while ((r = fcntl(fd, cmd, &area)) == -1 && errno == EINTR)
+        ;
     if (r == -1)
         yaz_log(YLOG_WARN|YLOG_ERRNO, "fcntl FAIL type=%d fd=%d", type, fd);
     else
