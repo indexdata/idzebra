@@ -10,6 +10,11 @@ case "$1" in
     *)
 esac
 
+# Older debhelper (before 13.31) adds no stop on remove with --no-start
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+    deb-systemd-invoke stop zebrasrv.service >/dev/null || true
+fi
+
 #DEBHELPER#
 
 exit 0
