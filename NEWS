@@ -1,3 +1,8 @@
+--- 2.2.13 2026/12/21
+
+logrotate: create a new zebrasrv log after rotation, independent of
+the global create in /etc/logrotate.conf.
+
 --- 2.2.12 2026/12/17
 
 zebrasrv re-opens its log file on SIGHUP. Log rotation (logrotate)
