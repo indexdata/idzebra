@@ -115,7 +115,7 @@ rm -fr ${RPM_BUILD_ROOT}
 /usr/lib/systemd/system/zebrasrv.service
 %dir %{_sysconfdir}/idzebra
 %config(noreplace) /etc/idzebra/zebra.cfg
-%dir %attr(0755,idzebra,idzebra) /var/lib/idzebra
+%dir /var/lib/idzebra
 %dir %attr(0755,idzebra,idzebra) /var/lib/idzebra/register
 %dir %attr(0755,idzebra,idzebra) /var/lib/idzebra/lock
 %dir %attr(0755,idzebra,idzebra) /var/lib/idzebra/tmp

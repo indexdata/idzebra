@@ -37,6 +37,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #ifndef _WIN32
 #include <signal.h>
 #include <pwd.h>
+#include <sys/stat.h>
+#endif
+#ifndef O_NOFOLLOW
+#define O_NOFOLLOW 0
 #endif
 #include <yaz/log.h>
 #include <yaz/ill.h>
@@ -843,6 +847,7 @@ static void bend_start(struct statserv_options_block *sob)
     {
         char pidfname[4096];
         struct flock area;
+        struct stat st;
 
         zebra_pidfname(sob->handle, pidfname);
 
@@ -854,12 +859,27 @@ static void bend_start(struct statserv_options_block *sob)
                 yaz_log(YLOG_FATAL|YLOG_ERRNO, "lock file %s", pidfname);
                 exit(1);
             }
-            fd = open(pidfname, O_RDWR, 0666);
+            /* Still root here, and lockDir may be writable by the -u
+               user: refuse symlinks, and anything but a plain file
+               with a single link, so that the pid cannot be written
+               to another file. */
+            fd = open(pidfname, O_RDWR|O_NOFOLLOW, 0666);
             if (fd == -1)
             {
                 yaz_log(YLOG_FATAL|YLOG_ERRNO, "lock file %s", pidfname);
                 exit(1);
             }
+        }
+        if (fstat(fd, &st) == -1)
+        {
+            yaz_log(YLOG_FATAL|YLOG_ERRNO, "lock file %s", pidfname);
+            exit(1);
+        }
+        if (!S_ISREG(st.st_mode) || st.st_nlink != 1)
+        {
+            yaz_log(YLOG_FATAL, "lock file %s: not a regular file "
+                    "with one link", pidfname);
+            exit(1);
         }
         area.l_type = F_WRLCK;
         area.l_whence = SEEK_SET;
