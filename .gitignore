@@ -31,3 +31,4 @@ log
 .deps
 .libs
 zebrasrv.pid
+debian/copyright
