@@ -5,6 +5,7 @@
 	compress
 	delaycompress
 	notifempty
+	create
 	postrotate
 		if [ -d /run/systemd/system ] && systemctl is-active --quiet zebrasrv; then
 			systemctl kill -s HUP zebrasrv
