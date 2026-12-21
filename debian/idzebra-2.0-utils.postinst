@@ -12,6 +12,20 @@ if [ "$1" = "configure" ]; then
        /usr/bin/zebrasrv-2.0 50 \
        --slave /usr/share/man/man8/zebrasrv.8.gz zebrasrv.8.gz \
        /usr/share/man/man8/zebrasrv-2.0.8.gz
+
+    # zebrasrv runs as idzebra (-u in /etc/default/zebrasrv); the
+    # register and lock directories of /etc/idzebra/zebra.cfg belong
+    # to it. Existing directories are left alone.
+    if ! getent passwd idzebra >/dev/null; then
+        adduser --system --group --home /var/lib/idzebra --no-create-home \
+            --quiet idzebra
+    fi
+    for d in /var/lib/idzebra /var/lib/idzebra/register \
+        /var/lib/idzebra/lock /var/lib/idzebra/tmp; do
+        if [ ! -d "$d" ]; then
+            install -d -o idzebra -g idzebra -m 755 "$d"
+        fi
+    done
 fi
 
 #DEBHELPER#

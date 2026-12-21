@@ -85,7 +85,7 @@ Package: idzebra-2.0-utils
 Section: text
 Architecture: any
 Conflicts: idzebra (<= 1.3.36-2)
-Depends: ${misc:Depends}, ${shlibs:Depends}, libidzebra-2.0 (= ${source:Version})
+Depends: ${misc:Depends}, ${shlibs:Depends}, libidzebra-2.0 (= ${source:Version}), adduser
 Recommends: idzebra-2.0-common
 Suggests: libidzebra-2.0-modules
 Description: utility programs including indexer and server
