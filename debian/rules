@@ -34,15 +34,10 @@ override_dh_installsystemd:
 override_dh_installchangelogs:
 	dh_installchangelogs NEWS
 
-# debian/copyright is made from the copyright line in README.md and
-# LICENSE.zebra, so the year is kept in one place. id-mk-deb-src.sh
-# (git-tools) makes this target before it builds the source package.
-debian/copyright: README.md LICENSE.zebra
-	sed -n '/Copyright/{s/^# //p;q}' README.md > $@.tmp
-	grep -q 'Copyright' $@.tmp
-	echo >> $@.tmp
-	cat LICENSE.zebra >> $@.tmp
-	mv $@.tmp $@
+# debian/mk-copyright.sh is also run by id-mk-deb-src.sh (git-tools)
+# for the source package.
+debian/copyright: debian/mk-copyright.sh README.md LICENSE.zebra
+	sh debian/mk-copyright.sh
 
 override_dh_installdocs: debian/copyright
 	dh_installdocs
