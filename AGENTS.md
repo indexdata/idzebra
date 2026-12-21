@@ -8,3 +8,5 @@
 
 - Follow the release workflow in `../git-tools/README.md`, section
   "Release workflow" (https://github.com/indexdata/git-tools).
+- Do not add NEWS entries with ordinary changes. NEWS is written
+  when a release is made, in the version commit.
