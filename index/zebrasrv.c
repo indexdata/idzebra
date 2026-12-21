@@ -39,9 +39,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #include <pwd.h>
 #include <sys/stat.h>
 #endif
-#ifndef O_NOFOLLOW
-#define O_NOFOLLOW 0
-#endif
 #include <yaz/log.h>
 #include <yaz/ill.h>
 #include <yaz/yaz-util.h>
