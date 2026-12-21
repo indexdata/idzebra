@@ -93,9 +93,6 @@ install -m 644 rpm/zebrasrv.service ${RPM_BUILD_ROOT}/usr/lib/systemd/system/zeb
 mkdir -p ${RPM_BUILD_ROOT}/etc/logrotate.d
 install -m 644 rpm/zebrasrv.logrotate ${RPM_BUILD_ROOT}/etc/logrotate.d/zebrasrv
 install -m 644 rpm/zebra.cfg ${RPM_BUILD_ROOT}/etc/idzebra/zebra.cfg
-mkdir -p ${RPM_BUILD_ROOT}/var/lib/idzebra/register
-mkdir -p ${RPM_BUILD_ROOT}/var/lib/idzebra/lock
-mkdir -p ${RPM_BUILD_ROOT}/var/lib/idzebra/tmp
 
 %clean
 rm -fr ${RPM_BUILD_ROOT}
@@ -115,10 +112,6 @@ rm -fr ${RPM_BUILD_ROOT}
 /usr/lib/systemd/system/zebrasrv.service
 %dir %{_sysconfdir}/idzebra
 %config(noreplace) /etc/idzebra/zebra.cfg
-%dir /var/lib/idzebra
-%dir %attr(0755,idzebra,idzebra) /var/lib/idzebra/register
-%dir %attr(0755,idzebra,idzebra) /var/lib/idzebra/lock
-%dir %attr(0755,idzebra,idzebra) /var/lib/idzebra/tmp
 %config(noreplace) /etc/sysconfig/zebrasrv
 %config /etc/logrotate.d/zebrasrv
 
@@ -149,6 +142,19 @@ getent passwd idzebra >/dev/null || \
 exit 0
 
 %post -n %{namev}
+# The register, lock and tmp directories of /etc/idzebra/zebra.cfg
+# belong to idzebra; /var/lib/idzebra itself stays root's, so idzebra
+# cannot replace them. They are not packaged as directories: RPM would
+# reset the owner and mode of existing ones on every upgrade. Existing
+# directories are left alone.
+if [ ! -d /var/lib/idzebra ]; then
+    install -d -m 755 /var/lib/idzebra
+fi
+for d in register lock tmp; do
+    if [ ! -d "/var/lib/idzebra/$d" ]; then
+        install -d -o idzebra -g idzebra -m 755 "/var/lib/idzebra/$d"
+    fi
+done
 %systemd_post zebrasrv.service
 
 %preun -n %{namev}
