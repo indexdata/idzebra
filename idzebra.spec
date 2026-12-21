@@ -33,6 +33,7 @@ boolean search expressions and relevance-ranked free-text queries.
 Summary: High-performance, structured text indexing and retrival engine.
 Group: Applications/Databases
 Requires: lib%{namev}-modules = %{version}
+Requires(pre): shadow-utils
 %description -n %{namev}
 Zebra is a high-performance, general-purpose structured text indexing
 and retrieval engine. It reads structured records in a variety of input
@@ -91,6 +92,10 @@ mkdir -p ${RPM_BUILD_ROOT}/usr/lib/systemd/system
 install -m 644 rpm/zebrasrv.service ${RPM_BUILD_ROOT}/usr/lib/systemd/system/zebrasrv.service
 mkdir -p ${RPM_BUILD_ROOT}/etc/logrotate.d
 install -m 644 rpm/zebrasrv.logrotate ${RPM_BUILD_ROOT}/etc/logrotate.d/zebrasrv
+install -m 644 rpm/zebra.cfg ${RPM_BUILD_ROOT}/etc/idzebra/zebra.cfg
+mkdir -p ${RPM_BUILD_ROOT}/var/lib/idzebra/register
+mkdir -p ${RPM_BUILD_ROOT}/var/lib/idzebra/lock
+mkdir -p ${RPM_BUILD_ROOT}/var/lib/idzebra/tmp
 
 %clean
 rm -fr ${RPM_BUILD_ROOT}
@@ -109,6 +114,11 @@ rm -fr ${RPM_BUILD_ROOT}
 /usr/share/idzebra-2.0-examples
 /usr/lib/systemd/system/zebrasrv.service
 %dir %{_sysconfdir}/idzebra
+%config(noreplace) /etc/idzebra/zebra.cfg
+%dir /var/lib/idzebra
+%dir %attr(0755,idzebra,idzebra) /var/lib/idzebra/register
+%dir %attr(0755,idzebra,idzebra) /var/lib/idzebra/lock
+%dir %attr(0755,idzebra,idzebra) /var/lib/idzebra/tmp
 %config(noreplace) /etc/sysconfig/zebrasrv
 %config /etc/logrotate.d/zebrasrv
 
@@ -131,6 +141,13 @@ rm -fr ${RPM_BUILD_ROOT}
 /sbin/ldconfig
 %postun -n lib%{namev}
 /sbin/ldconfig
+%pre -n %{namev}
+getent group idzebra >/dev/null || groupadd -r idzebra
+getent passwd idzebra >/dev/null || \
+    useradd -r -g idzebra -d /var/lib/idzebra -s /sbin/nologin \
+    -c "Zebra server" idzebra
+exit 0
+
 %post -n %{namev}
 %systemd_post zebrasrv.service
 
